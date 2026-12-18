@@ -13,17 +13,17 @@ export const blocks: BlockEntry[] = [
   {
     name: 'leave-balance',
     title: 'side_Cards/LeaveBalance',
-    summary: 'Leave days',
+    summary: 'Leave Type Name, balance and pending',
   },
   {
     name: 'claim-balance',
     title: 'side_Cards/ClaimBalance',
-    summary: 'Claim amount',
+    summary: 'Claim Type Name, balance and pending',
   },
   {
     name: 'approval',
     title: 'side_Cards/approval',
-    summary: 'Short list and full list',
+    summary: 'Collapsed and expanded approval timeline',
   },
 ]
 
@@ -58,72 +58,69 @@ export const managerAvatars = ['primary', 'secondary', 'warning', 'success'].map
   style: { borderColor: '#FFFFFF' },
 }))
 
+export type ApprovalRing = 'future' | 'review' | 'approved' | 'submitted'
+
 export type ApprovalStep = {
-  title: string
   date: string
-  message?: string
-  initials: string
-  color: string
+  time: string
+  action?: string
+  title: string
+  subtitle: string
+  comment?: string
+  ring: ApprovalRing
 }
 
-export const approvalShort: ApprovalStep[] = [
+const forwarded = {
+  date: '2026/12/24',
+  time: '23:56',
+  action: 'was Forwarded by',
+  title: 'Name (ID)',
+  subtitle: 'Job title @ Department',
+}
+
+export const approvalCollapsed: ApprovalStep[] = [
+  { ...forwarded, comment: 'comment', ring: 'review' },
+  { ...forwarded, comment: 'comment', ring: 'review' },
+]
+
+export const approvalExpanded: ApprovalStep[] = [
   {
-    title: 'Name Mary has submitted the application',
-    date: '2020/12/23   15:23',
-    message: '全部Comment',
-    initials: 'M',
-    color: 'primary',
+    date: '2026/12/24',
+    time: '23:56',
+    title: '未來審批步驟名稱',
+    subtitle: 'Description (如有）',
+    ring: 'future',
   },
   {
-    title: 'Name Mary has submitted the application',
-    date: '2020/12/23   15:23',
-    initials: 'M',
-    color: 'secondary',
+    date: '2026/12/24',
+    time: '23:56',
+    title: '未來審批步驟名稱',
+    subtitle: 'Description (如有）',
+    ring: 'future',
+  },
+  { ...forwarded, comment: 'comment', ring: 'approved' },
+  { ...forwarded, ring: 'review' },
+  {
+    date: '2026/12/24',
+    time: '23:56',
+    action: 'was reviewed by',
+    title: 'Name (ID)',
+    subtitle: 'Job title @ Department',
+    ring: 'review',
+  },
+  {
+    date: '2026/12/24',
+    time: '23:56',
+    action: 'was Applied by',
+    title: 'Name (ID)',
+    subtitle: 'Job title @ Department',
+    comment: 'comment',
+    ring: 'submitted',
   },
 ]
 
-export const approvalFull: ApprovalStep[] = [
-  {
-    title: '未來審批步驟名稱',
-    date: 'Description (如有）',
-    initials: '未',
-    color: 'secondary',
-  },
-  {
-    title: '未來審批步驟名稱',
-    date: 'Description (如有）',
-    initials: '未',
-    color: 'secondary',
-  },
-  {
-    title: '未來審批步驟名稱',
-    date: 'Description (如有）',
-    initials: '未',
-    color: 'secondary',
-  },
-  {
-    title: 'Name Mary has submitted the application',
-    date: 'present',
-    initials: 'M',
-    color: 'primary',
-  },
-  {
-    title: 'Name Mary has submitted the application',
-    date: '2020/12/23   15:23',
-    message: 'I cannot make the decision.全部Comment 全部 Commen t全部',
-    initials: 'M',
-    color: 'primary',
-  },
-  {
-    title: 'Name Mary has submitted the application',
-    date: '2020/12/23   15:23',
-    initials: 'M',
-    color: 'secondary',
-  },
-  {
-    title: 'Name Mary has submitted the application',
-    date: '2020/12/23   15:23',
-    initials: 'M',
-    color: 'primary',
-  },
-]
+export const approvalRings: Record<Exclude<ApprovalRing, 'future'>, string> = {
+  review: '/cards/dot.svg',
+  approved: '/cards/dot-approved.svg',
+  submitted: '/cards/dot-submitted.svg',
+}

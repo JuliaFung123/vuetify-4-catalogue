@@ -27,13 +27,6 @@ export type LeaveTypeOption = {
   balance: string
 }
 
-export type ApprovalEvent = {
-  kind: 'future' | 'person'
-  title: string
-  when?: string
-  body?: string
-}
-
 const review = 'Under Review'
 
 export const pendingRows: LeaveRow[] = [
@@ -62,43 +55,6 @@ export const applicationNotes = [
   'The Employment Ordinance (EO) provides the minimum standards on employment rights and benefits.',
   'Employees are entitled to paid sick leave to guard against loss of earnings due to illness under stipulated conditions. As a matter of fact, many enlightened employers are offering sick leave benefits which are more generous than those provided under the EO in order to enhance staff commitment. The purpose of this guide is to provide some useful guidelines on human resource management practices relating to sick leave.',
   'Whilst ensuring that employees are given their proper entitlements under the law and their contracts, it is equally important for employers to implement good human resource management practices relating to sick leave. Adopting such practices can help an organisation enhance staff morale and operational efficiency.',
-]
-
-export const collapsedApproval: ApprovalEvent[] = [
-  {
-    kind: 'person',
-    title: 'Name Mary has submitted the application',
-    when: '2020/12/23  15:23',
-    body: 'comment',
-  },
-  {
-    kind: 'person',
-    title: 'Name Mary has submitted the application',
-    when: '2020/12/23  15:23',
-  },
-]
-
-export const expandedApproval: ApprovalEvent[] = [
-  { kind: 'future', title: '未來審批步驟名稱', body: 'Description (如有)' },
-  { kind: 'future', title: '未來審批步驟名稱', body: 'Description (如有)' },
-  { kind: 'future', title: '未來審批步驟名稱', body: 'Description (如有)' },
-  { kind: 'person', title: 'Name Mary has submitted the application', when: 'present' },
-  {
-    kind: 'person',
-    title: 'Name Mary has submitted the application',
-    when: '2020/12/23  15:23',
-    body: 'I cannot make the decision. By indicating my acceptance of this statement, I certify that I have read the Company’s Personal Information Collection Statement and agree to its terms and conditions. I further certify that the information provided is true and complete to the best of my knowledge. (Click to read the statement)',
-  },
-  {
-    kind: 'person',
-    title: 'Name Mary has submitted the application',
-    when: '2020/12/23  15:23',
-  },
-  {
-    kind: 'person',
-    title: 'Name Mary has submitted the application',
-    when: '2020/12/23  15:23',
-  },
 ]
 
 export const navItems: { title: string; icon: string; active?: boolean; admin?: boolean }[] = [

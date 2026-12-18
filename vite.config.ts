@@ -4,7 +4,9 @@ import { defineConfig } from 'vite'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES === 'true' ? '/vuetify-4-catalogue/' : '/',
+  base: process.env.GITHUB_PAGES === 'true' && process.env.NODE_ENV === 'production'
+    ? '/vuetify-4-catalogue/'
+    : '/',
   plugins: [
     vue({ template: { transformAssetUrls } }),
     vuetify({ autoImport: true }),

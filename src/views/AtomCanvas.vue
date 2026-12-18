@@ -72,46 +72,37 @@ const avatarGroupItems = ['primary', 'secondary', 'success', 'info', 'warning', 
 
       <template v-if="atom.name === 'v-btn'">
         <p class="text-title-small mb-3">variant</p>
-        <div class="d-flex flex-wrap align-center ga-3 mb-8">
+        <div class="btn-master d-flex flex-wrap align-center ga-3 mb-8">
           <v-btn v-for="variant in btnVariants" :key="variant" :variant="variant">
             {{ variant }}
           </v-btn>
         </div>
 
-        <p class="text-title-small mb-3">variant, color primary</p>
-        <div class="d-flex flex-wrap align-center ga-3 mb-8">
-          <v-btn
-            v-for="variant in btnVariants"
-            :key="variant"
-            :variant="variant"
-            color="primary"
-          >
-            {{ variant }}
-          </v-btn>
-        </div>
-
-        <p class="text-title-small mb-3">size, color primary</p>
-        <div class="d-flex flex-wrap align-center ga-3 mb-8">
-          <v-btn v-for="size in btnSizes" :key="size" :size="size" color="primary">
+        <p class="text-title-small mb-3">size</p>
+        <div class="btn-master d-flex flex-wrap align-center ga-3 mb-8">
+          <v-btn v-for="size in btnSizes" :key="size" :size="size">
             {{ size }}
           </v-btn>
         </div>
 
         <p class="text-title-small mb-3">prepend icon and disabled</p>
-        <div class="d-flex flex-wrap align-center ga-3">
-          <v-btn color="primary" prepend-icon="mdi-plus">Button</v-btn>
-          <v-btn color="primary" disabled>Disabled</v-btn>
+        <div class="btn-master d-flex flex-wrap align-center ga-3">
+          <v-btn prepend-icon="mdi-plus">Button</v-btn>
+          <v-btn disabled>Disabled</v-btn>
         </div>
 
         <v-sheet class="pa-4 mt-8" color="surface" rounded="lg" border>
           <p class="text-title-small mb-2">note</p>
           <ul class="note-list text-body-medium">
-            <li>Use <code>v-btn</code>. Do not create a new button component. The Figma master is the same component, drawn with the primary swatch.</li>
+            <li>Use <code>v-btn</code>. Do not create a new button component.</li>
+            <li>Elevated fill is <code>surface-container-low</code>. The label is <code>primary</code>.</li>
+            <li>Flat fill is <code>primary</code>. The label is <code>on-primary</code>.</li>
+            <li>Tonal fill is <code>primary-container</code>. The label is <code>on-primary-container</code>.</li>
+            <li>Outlined uses a <code>primary</code> border and a <code>primary</code> label.</li>
+            <li>Text and plain use a <code>primary</code> label. Plain draws that label at 62% opacity.</li>
             <li>Set the library radius once: <code>VBtn: { rounded: 'xl' }</code>. That is 24px, the <code>radius_rounded</code> token. Vuetify’s own default is 4px. Do not add a border-radius on each button.</li>
             <li>Keep the variant prop: elevated, flat, tonal, outlined, text, or plain.</li>
             <li>Keep the size prop: x-small, small, default, large, or x-large. Those names match <code>v-icon-btn</code> and the pixels do not.</li>
-            <li>Pass <code>color</code> when the screen is not primary.</li>
-            <li>Disabled stays at 26% opacity. Tonal stays at 12% of the color.</li>
             <li>The label starts from <code>text-label-large</code>, 14px at weight 500. The size prop changes only the font size: x-small 10, small 12, default 14, large 16, x-large 18.</li>
             <li>The <code>*v-btn/*</code> styles in Figma are that same scale. Do not set a font size on each button.</li>
           </ul>
@@ -120,7 +111,7 @@ const avatarGroupItems = ['primary', 'secondary', 'success', 'info', 'warning', 
 
       <template v-else-if="atom.name === 'v-icon-btn'">
         <p class="text-title-small mb-3">variant</p>
-        <div class="d-flex flex-wrap align-center ga-3 mb-8">
+        <div class="icon-btn-master d-flex flex-wrap align-center ga-3 mb-8">
           <div v-for="variant in btnVariants" :key="variant" class="d-flex flex-column align-center ga-1">
             <v-icon-btn :variant="variant" icon="mdi-magnify" />
             <span class="text-label-small text-medium-emphasis">{{ variant }}</span>
@@ -131,7 +122,7 @@ const avatarGroupItems = ['primary', 'secondary', 'success', 'info', 'warning', 
         <p class="text-body-small text-medium-emphasis mb-3">
           Box size, then the icon size Vuetify draws inside it.
         </p>
-        <div class="d-flex flex-wrap align-end ga-6">
+        <div class="icon-btn-master d-flex flex-wrap align-end ga-6">
           <div
             v-for="item in iconBtnSizes"
             :key="item.size"
@@ -147,10 +138,14 @@ const avatarGroupItems = ['primary', 'secondary', 'success', 'info', 'warning', 
           <p class="text-title-small mb-2">note</p>
           <ul class="note-list text-body-medium">
             <li>Use <code>v-icon-btn</code> when there is an icon and no label. Do not turn a <code>v-btn</code> into an icon button, and do not create a new component.</li>
+            <li>Elevated fill is <code>surface-container-low</code>. The icon is <code>primary</code>.</li>
+            <li>Flat fill is <code>primary</code>. The icon is <code>on-primary</code>.</li>
+            <li>Tonal fill is <code>primary-container</code>. The icon is <code>on-primary-container</code>.</li>
+            <li>Outlined uses a <code>primary</code> border. The icon is <code>Theme/text--medium-emphasis</code>.</li>
+            <li>Text and plain use <code>Theme/text--medium-emphasis</code> for the icon.</li>
             <li>Set the library radius once: <code>VIconBtn: { rounded: 'lg' }</code>. That is 8px, the <code>radius_icon</code> token. Vuetify’s own default is a circle. Do not round each icon button by hand.</li>
             <li>Keep the size prop. The boxes are 16, 24, 40, 48, and 56. The icons inside are 10, 16, 24, 28, and 32.</li>
             <li>Do not resize these to the <code>v-btn</code> heights.</li>
-            <li>Pass <code>color</code> for a role other than primary. The app bar icons use the icon color, not primary.</li>
           </ul>
         </v-sheet>
       </template>
@@ -627,6 +622,70 @@ const avatarGroupItems = ['primary', 'secondary', 'success', 'info', 'warning', 
 }
 .note-list li + li {
   margin-top: 8px;
+}
+
+.btn-master :deep(.v-btn--variant-elevated:not(.v-btn--disabled)) {
+  background: rgb(var(--v-theme-surface-container-low));
+  color: rgb(var(--v-theme-primary));
+  --v-elevation-overlay: transparent;
+}
+
+.btn-master :deep(.v-btn--variant-flat:not(.v-btn--disabled)) {
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+}
+
+.btn-master :deep(.v-btn--variant-tonal:not(.v-btn--disabled)) {
+  background: rgb(var(--v-theme-primary-container));
+  color: rgb(var(--v-theme-on-primary-container));
+}
+
+.btn-master :deep(.v-btn--variant-tonal > .v-btn__underlay) {
+  opacity: 0;
+}
+
+.btn-master :deep(.v-btn--variant-outlined),
+.btn-master :deep(.v-btn--variant-text),
+.btn-master :deep(.v-btn--variant-plain) {
+  color: rgb(var(--v-theme-primary));
+}
+
+.btn-master :deep(.v-btn--variant-outlined) {
+  border-color: rgb(var(--v-theme-primary));
+}
+
+.icon-btn-master :deep(.v-icon-btn--variant-elevated) {
+  background: rgb(var(--v-theme-surface-container-low));
+  color: rgb(var(--v-theme-primary));
+  --v-elevation-overlay: transparent;
+}
+
+.icon-btn-master :deep(.v-icon-btn--variant-flat) {
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+}
+
+.icon-btn-master :deep(.v-icon-btn--variant-tonal) {
+  background: rgb(var(--v-theme-primary-container));
+  color: rgb(var(--v-theme-on-primary-container));
+}
+
+.icon-btn-master :deep(.v-icon-btn--variant-tonal > .v-icon-btn__underlay) {
+  opacity: 0;
+}
+
+.icon-btn-master :deep(.v-icon-btn--variant-outlined) {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  border-color: rgb(var(--v-theme-primary));
+}
+
+.icon-btn-master :deep(.v-icon-btn--variant-text),
+.icon-btn-master :deep(.v-icon-btn--variant-plain) {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.icon-btn-master :deep(.v-icon-btn--variant-plain) {
+  opacity: 1;
 }
 .drawer-section.v-list-group--open {
   border-radius: 10px;

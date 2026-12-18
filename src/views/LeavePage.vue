@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
+import ApprovalCard from '@/views/ApprovalCard.vue'
+import { approvalCollapsed, approvalExpanded } from '@/catalogue/blocks'
 import {
   applicationNotes,
-  collapsedApproval,
-  expandedApproval,
   leaveTypes,
   navItems,
   pendingRows,
@@ -54,7 +54,7 @@ const message = ref('')
 const attachments = ref<string[]>([])
 
 const rows = computed(() => (tab.value === 'pending' ? pendingRows : []))
-const approval = computed(() => (showAll.value ? expandedApproval : collapsedApproval))
+const approval = computed(() => (showAll.value ? approvalExpanded : approvalCollapsed))
 const adminStart = navItems.findIndex((item) => item.admin)
 
 const balanceCards = [
@@ -677,61 +677,27 @@ function onBrowse(event: Event) {
           </div>
 
           <aside class="detail-side">
-            <section class="side-card">
-              <div class="text-title-small mb-3">Ref. ID: AL-201422822</div>
-              <div class="text-body-small text-medium-emphasis mb-2">Applicant</div>
-              <div class="person person--card">
-                <v-avatar color="secondary" size="36"><span class="text-label-medium">NM</span></v-avatar>
-                <div>
-                  <div class="text-title-small">Name (ID)</div>
-                  <div class="text-body-small text-medium-emphasis">Job title @ Department</div>
-                </div>
+            <section class="figma-card">
+              <div class="text-title-medium">Leave Type Name</div>
+              <v-chip class="leave-abbr" size="x-small" variant="outlined" rounded="md">LeaveAbbr</v-chip>
+              <div class="balance-line">
+                <span class="text-body-small text-medium-emphasis">Balance</span>
+                <span class="text-title-large font-weight-bold">2</span>
+                <span class="text-body-medium text-high-emphasis">Days</span>
+              </div>
+              <div class="balance-line">
+                <span class="text-body-small text-medium-emphasis">Pending</span>
+                <span class="text-title-medium text-error">-1</span>
+                <span class="text-body-medium text-high-emphasis">Days</span>
               </div>
             </section>
 
-            <section class="side-card">
-              <div class="text-title-small mb-2">Leave Type Name</div>
-              <v-chip color="warning" size="small" variant="outlined" label class="mb-4">LeaveAbbr</v-chip>
-              <div class="balance-row">
-                <span class="text-body-medium">Balance</span>
-                <span class="text-headline-small">2 Days</span>
-              </div>
-              <div class="text-body-small text-end text-medium-emphasis">Balance: 1 Days</div>
-              <div class="text-body-small text-end">Pending: <span class="text-error">-13</span> Days</div>
-            </section>
-
-            <section class="side-card">
-              <div class="flow-head">
-                <span class="text-title-small">审批流程</span>
-                <v-chip size="x-small" variant="tonal" color="warning" label>
-                  <span class="status-dot" />
-                  Under Review
-                </v-chip>
-              </div>
-              <div class="flow">
-                <div
-                  v-for="(event, index) in approval"
-                  :key="index"
-                  class="flow-item"
-                  :class="{ 'flow-item--future': event.kind === 'future' }"
-                >
-                  <span class="flow-mark">
-                    <v-avatar v-if="event.kind === 'person'" color="primary" size="28">
-                      <span class="text-label-small">M</span>
-                    </v-avatar>
-                    <span v-else class="future-dot" />
-                  </span>
-                  <div>
-                    <div class="text-body-medium">{{ event.title }}</div>
-                    <div v-if="event.when" class="text-body-small text-medium-emphasis">{{ event.when }}</div>
-                    <div v-if="event.body" class="text-body-small mt-1">{{ event.body }}</div>
-                  </div>
-                </div>
-              </div>
-              <div class="d-flex justify-center mt-4">
-                <v-btn color="primary" @click="showAll = !showAll">Show All</v-btn>
-              </div>
-            </section>
+            <ApprovalCard
+              class="detail-approval"
+              :steps="approval"
+              :expanded="showAll"
+              @toggle="showAll = !showAll"
+            />
           </aside>
         </div>
       </div>
@@ -1112,13 +1078,6 @@ function onBrowse(event: Event) {
   margin-top: 8px;
 }
 
-.person--card {
-  margin-top: 0;
-  padding: 8px;
-  border-radius: 8px;
-  background: rgb(var(--v-theme-surface-container-lowest));
-}
-
 .file-card {
   display: flex;
   align-items: center;
@@ -1129,11 +1088,39 @@ function onBrowse(event: Event) {
   background: rgb(var(--v-theme-surface-container-low));
 }
 
-.side-card {
+.figma-card {
+  width: 320px;
   margin-bottom: 12px;
-  padding: 16px;
-  border-radius: 16px;
-  background: rgb(var(--v-theme-surface-container-low));
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border-radius: 8px;
+  background: rgb(var(--v-theme-surface-container));
+  color: rgb(var(--v-theme-on-surface));
+}
+
+.leave-abbr {
+  color: #ff9800;
+  border-color: #ff9800;
+}
+
+.balance-line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.balance-line > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.detail-approval {
+  margin-bottom: 12px;
 }
 
 .balance-row {
@@ -1264,7 +1251,7 @@ function onBrowse(event: Event) {
   --cal-gap: 8px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(var(--cal-min), 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: var(--cal-gap);
   flex: 0 1 calc(var(--cal-min) * 3 + var(--cal-gap) * 2);
   width: calc(var(--cal-min) * 3 + var(--cal-gap) * 2);
@@ -1274,6 +1261,7 @@ function onBrowse(event: Event) {
 
 .leave2-picker {
   width: 100%;
+  height: 100%;
   min-width: 240px;
   max-width: none;
   background: rgb(var(--v-theme-surface));
