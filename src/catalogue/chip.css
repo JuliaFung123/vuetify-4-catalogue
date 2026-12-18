@@ -1,0 +1,24 @@
+/* Close icon uses the label size: 10, 12, 14, 16, 18. Not the 18px close token. */
+.v-chip .v-chip__close {
+  font-size: 1em;
+  max-height: none;
+  max-width: none;
+  color: inherit;
+  opacity: 0.6;
+}
+
+.v-chip--disabled .v-chip__close {
+  opacity: 1;
+}
+
+.v-chip .v-chip__close .v-icon {
+  font-size: 1em;
+  height: 1em;
+  width: 1em;
+  min-width: 1em;
+}
+
+/* Library outlined v-chip. Stroke is the chip color at 38% opacity. */
+.v-chip.v-chip--variant-outlined {
+  border-color: rgb(from currentColor r g b / 38%);
+}
